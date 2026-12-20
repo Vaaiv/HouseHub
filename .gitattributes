@@ -1,0 +1,3 @@
+# Store all text files with Linux-style line endings (LF) in the repo,
+# so the project looks the same on Windows, Mac and Linux.
+* text=auto eol=lf

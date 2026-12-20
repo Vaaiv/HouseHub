@@ -1,0 +1,9 @@
+node_modules
+dist
+
+# Real secrets live here. Never commit them. .env.example shows the keys instead.
+# (The .gitignore at the top of the project also blocks these. Two locks are safer than one.)
+.env
+.env.*
+*.env
+!.env.example
