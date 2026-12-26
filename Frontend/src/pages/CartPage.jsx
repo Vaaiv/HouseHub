@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react'
+import { Navigate } from 'react-router'
 import SearchBar from '../components/SearchBar.jsx'
 import ProductCard from '../components/ProductCard.jsx'
+import SharedCart from '../components/SharedCart.jsx'
 import { searchProducts } from '../services/productService.js'
 
-function CartPage({ userName }) {
+function CartPage({
+  userName,
+  cart,
+  addToCart,
+  changeQuantity,
+  removeFromCart,
+}) {
   const [products, setProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
 
@@ -26,6 +34,11 @@ function CartPage({ userName }) {
     loadAllProducts()
   }, [])
 
+  // No name yet? Go back to Home.
+  if (userName === '') {
+    return <Navigate to="/" replace />
+  }
+
   // Decide what to show under the search bar.
   let productArea
   if (isLoading) {
@@ -36,7 +49,11 @@ function CartPage({ userName }) {
     productArea = (
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard
+            key={product.id}
+            product={product}
+            addToCart={addToCart}
+          />
         ))}
       </div>
     )
@@ -53,7 +70,12 @@ function CartPage({ userName }) {
           <div className="mt-4">{productArea}</div>
         </section>
 
-        {/* The empty third column on the right is for the shared cart (Step 3). */}
+        <SharedCart
+          userName={userName}
+          cart={cart}
+          changeQuantity={changeQuantity}
+          removeFromCart={removeFromCart}
+        />
       </div>
     </main>
   )

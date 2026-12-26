@@ -1,6 +1,6 @@
 import { formatPrice } from '../utils/formatPrice.js'
 
-function ProductCard({ product }) {
+function ProductCard({ product, addToCart }) {
   return (
     <div className="flex flex-col rounded border border-gray-200 p-3">
       <img src={product.image} alt="" className="w-full rounded" />
@@ -8,9 +8,9 @@ function ProductCard({ product }) {
       <p className="text-sm text-gray-600">{product.size}</p>
       <p className="mt-1 mb-3 font-bold">{formatPrice(product.priceCents)}</p>
 
-      {/* This button gets its click handler in Step 3. */}
       <button
         type="button"
+        onClick={() => addToCart(product)}
         className="mt-auto rounded bg-green-700 p-2 font-medium text-white"
       >
         Add
