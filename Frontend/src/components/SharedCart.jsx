@@ -1,16 +1,31 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import CartItem from './CartItem.jsx'
 import ProgressBar from './ProgressBar.jsx'
+import { buildWalmartLink } from '../services/walmartLink.js'
 import { FREE_DELIVERY_CENTS, getTotalCents } from '../utils/cartTotals.js'
 import { formatPrice } from '../utils/formatPrice.js'
 
 function SharedCart({ userName, cart, changeQuantity, removeFromCart }) {
+  const [orderMessage, setOrderMessage] = useState('')
   const navigate = useNavigate()
 
   const totalCents = getTotalCents(cart)
 
   // A Set keeps each name only once.
   const people = [...new Set(cart.map((item) => item.addedBy))]
+
+  function handleOrder() {
+    const link = buildWalmartLink(cart)
+
+    if (link === '') {
+      setOrderMessage('No Walmart items in the cart')
+      return
+    }
+
+    window.open(link, '_blank')
+    navigate('/bill')
+  }
 
   return (
     <section className="mt-4 self-start rounded border border-gray-200 p-4">
@@ -49,11 +64,12 @@ function SharedCart({ userName, cart, changeQuantity, removeFromCart }) {
       <button
         type="button"
         disabled={totalCents < FREE_DELIVERY_CENTS}
-        onClick={() => navigate('/bill')}
+        onClick={handleOrder}
         className="mt-4 w-full rounded bg-yellow-400 p-2 font-medium disabled:opacity-50"
       >
         Order now
       </button>
+      <p role="status" className="mt-2 text-red-700">{orderMessage}</p>
     </section>
   )
 }

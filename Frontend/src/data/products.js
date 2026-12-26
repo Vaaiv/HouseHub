@@ -1,8 +1,8 @@
 // Fake products. priceCents is in whole cents, so 348 means $3.48.
 const products = [
-  { id: 1, name: 'Whole Milk', size: '1 gal', priceCents: 348, image: '/placeholder.svg' },
+  { id: 1, name: 'Whole Milk', size: '1 gal', priceCents: 348, image: '/placeholder.svg', walmartId: '10450114' },
   { id: 2, name: 'Large Eggs', size: '12 count', priceCents: 297, image: '/placeholder.svg' },
-  { id: 3, name: 'White Bread', size: '20 oz', priceCents: 142, image: '/placeholder.svg' },
+  { id: 3, name: 'White Bread', size: '20 oz', priceCents: 142, image: '/placeholder.svg', walmartId: '10315752' },
   { id: 4, name: 'Bananas', size: '2 lb', priceCents: 116, image: '/placeholder.svg' },
   { id: 5, name: 'Chicken Breast', size: '2.5 lb', priceCents: 874, image: '/placeholder.svg' },
   { id: 6, name: 'White Rice', size: '5 lb', priceCents: 398, image: '/placeholder.svg' },

@@ -28,6 +28,7 @@ function App() {
         priceCents: product.priceCents,
         quantity: 1,
         addedBy: userName,
+        walmartId: product.walmartId,
       }
       setCart([...cart, newItem])
     }
@@ -65,7 +66,7 @@ function App() {
           />
         }
       />
-      <Route path="/bill" element={<BillPage />} />
+      <Route path="/bill" element={<BillPage cart={cart} />} />
     </Routes>
   )
 }
