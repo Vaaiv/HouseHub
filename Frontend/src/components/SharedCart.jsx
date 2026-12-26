@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router'
 import CartItem from './CartItem.jsx'
 import ProgressBar from './ProgressBar.jsx'
 import { buildWalmartLink } from '../services/walmartLink.js'
-import { FREE_DELIVERY_CENTS, getTotalCents } from '../utils/cartTotals.js'
+import {
+  CLOSE_TOTAL_CENTS,
+  FREE_DELIVERY_CENTS,
+  getTotalCents,
+} from '../utils/cartTotals.js'
 import { formatPrice } from '../utils/formatPrice.js'
 
 function SharedCart({ userName, cart, changeQuantity, removeFromCart }) {
@@ -11,6 +15,8 @@ function SharedCart({ userName, cart, changeQuantity, removeFromCart }) {
   const navigate = useNavigate()
 
   const totalCents = getTotalCents(cart)
+  const isCloseToMinimum =
+    totalCents >= FREE_DELIVERY_CENTS && totalCents <= CLOSE_TOTAL_CENTS
 
   // A Set keeps each name only once.
   const people = [...new Set(cart.map((item) => item.addedBy))]
@@ -57,9 +63,16 @@ function SharedCart({ userName, cart, changeQuantity, removeFromCart }) {
       })}
 
       <div className="mt-4 flex justify-between border-t border-gray-300 pt-2 font-bold">
-        <span>Cart total</span>
+        <span>Estimated total</span>
         <span>{formatPrice(totalCents)}</span>
       </div>
+      <p className="text-sm text-gray-600">Final price comes from Walmart</p>
+
+      {isCloseToMinimum && (
+        <p className="mt-2 text-sm">
+          Close to $35. Add a little more in case Walmart's prices are different.
+        </p>
+      )}
 
       <button
         type="button"
